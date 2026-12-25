@@ -1,0 +1,93 @@
+# Getting started
+
+This emulates the Commander X16. It starts in BASIC, as an X16 does.
+
+There are two ways to run it, which behave the same :
+
+- **The board** : the Olimex ESP32-P4-PC, with an HDMI monitor, a USB keyboard and an SD card. A mouse, gamepads and a network cable (it sets the clock) are optional.
+- **The PC** : the same emulator in a window. It has only been tried on Linux.
+
+What is different from a real one is in `limits.md`.
+
+## What you need
+
+- For the PC : make, CMake, a C compiler, Python 3, and SDL3's development files.
+- For the board : PlatformIO. The first build downloads ESP-IDF, a few GB.
+- For `control.py` with the board : pyserial (`pip install pyserial`).
+
+## Running it on the PC
+
+```
+make -C source/x16 emulator                     build it, as build/x16
+build/x16 -storage mycard -prg game.prg -run    run a program
+```
+
+`-storage` is the directory its files are in : the current one, if not given. The options are listed by `source/x16/help.txt`. The most useful are `-prg`, `-run`, `-type`, `-c816`, `-cart` and `-sdcard`.
+
+## Running it on the board
+
+```
+make -C source/x16 upload
+```
+
+Its files are in `/x16` on the SD card, which it makes. Copy programs there, in a card reader or with `control.py put game.prg /x16/`.
+
+## Files
+
+Device 8 is that directory, so `DOS"$`, `LOAD`, `SAVE` and `DOS"CD:` all work on it, and only it. The menu can choose another inside it. It can also be **an SD card image** instead, with CMDR-DOS itself : the menu makes an empty one, or uses one that you have.
+
+## Keys
+
+| | |
+| --- | --- |
+| Print Screen | The menu |
+| Ctrl and Escape | Reset |
+| Scroll Lock | Stop, in the debugger. Again : run |
+
+Everything else is the X16's.
+
+## The menu
+
+The X16 stops while it is open. Up and down move, Left and Right change something, Return does it, and Print Screen or Escape closes it.
+
+| | |
+| --- | --- |
+| Reset | As turning it off and on |
+| Reset button, NMI button | The X16's own |
+| Load a program | Choose a `.prg` |
+| Cartridge | A `.crt`, or none |
+| Device 8 | The files, or the SD card image |
+| Files' directory, SD card | Which |
+| Make a new card | An empty image. Left and Right choose the size |
+| Processor | 65C02, or 65C816. **It changes at the next reset.** Use the 65C02 unless a program needs the other : it is much quicker on the board |
+| Memory | 512K or 2MB, from the next reset |
+| Speed | Real, or as fast as it can go |
+| Picture | As large as it can be, or 640 x 480 in the middle |
+| Player 1 | Which pad is the first. Some games (Chase Vault) ignore the keyboard if there is a pad in port 1 : unplug it, or choose Pad 2 here |
+| Volume, Network, Time zone | |
+
+What is chosen is kept in `x16.cfg`, with the files.
+
+## The debugger
+
+| | |
+| --- | --- |
+| F7, F8 | Step, and step over a call |
+| F5 or Escape | Run |
+| F9 | A breakpoint at the top line. Again : none |
+| 0-9, A-F | The address of the top line. With Shift or Ctrl, the memory's |
+| F2 | Back to where the CPU is |
+| F3, then F4 and F6 | The memory is a page of video RAM or a bank, and the one before or after |
+| F1 | Reset |
+| Tab, held | The X16's picture |
+
+## Controlling it from a PC
+
+`source/scripts/control.py` works with the board, by its USB cable, and with the PC version (`-r`, if that was started with `-control`). It copies files, types, takes pictures, and reads memory :
+
+```
+python3 source/scripts/control.py type 'PRINT 1\n'
+python3 source/scripts/control.py shot
+```
+
+`control.py -h` lists what it does.

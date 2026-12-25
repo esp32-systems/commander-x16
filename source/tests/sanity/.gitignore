@@ -1,0 +1,3 @@
+tests_6502.c
+tests_65c02.c
+loops.c

@@ -1,0 +1,18 @@
+  -speed <n>       run at n times the speed (1-16) ; 0 is flat out
+  -frames <n>      run for n frames, then close
+  -rom <file>      another ROM, a file on the PC
+  -ram <K>         banked RAM : 512, or 2048 (the default)
+  -c816            have a 65C816, not a 65C02
+  -prg <file>      put a program, a file on the PC, in memory
+  -run             and run it
+  -type <text>     type this ; \n is RETURN
+  -test <file>     run a program instead of the ROM, until its STP
+  -shared <dir>    device 8 is this directory of the storage, not all of it
+  -sdcard <image>  an SD card image on the storage, instead of its files
+  -newsdcard <image> <MB>   make an empty one (64 to 2047), and use it
+  -cart <file>     a cartridge on the storage : a .crt, or ROM banks from 32
+  -screenshot <file>   save the display, as a PPM file on the PC, when it closes
+  -wav <file>      record the sound, on the PC, instead of playing it
+  -dump <file>     save memory, then video RAM, when it closes
+
+Example : x16 -prg game.prg -run
