@@ -46,7 +46,7 @@ Both have the menu, the debugger and `control.py`.
 
 ## What is reused
 
-`spec-next` is the base. Copy from a commit (`32ff9ed`), and don't change anything there.
+`spec-next` is the base. Copy from a commit (`b77d58e`), and don't change anything there.
 
 | Part | From | Changes |
 | --- | --- | --- |

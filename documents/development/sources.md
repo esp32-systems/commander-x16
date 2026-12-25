@@ -33,7 +33,7 @@ Everything else is the owner's, or was written for this project. Copied from `/a
 
 | Part | From |
 | --- | --- |
-| Build system, runtime, `common`, `display`, `usb`, `hid`, `keyboard`, `sound`, `storage`, `network`, `control`, and the debugger's screen | `spec-next` at `32ff9ed` |
+| Build system, runtime, `common`, `display`, `usb`, `hid`, `keyboard`, `sound`, `storage`, `network`, `control`, and the debugger's screen | `spec-next` at `b77d58e` |
 | The menu and settings : `menu.c`, `settings.c` | `spec-next`'s `next_menu.c` and `next_settings.c`, with new contents |
 | `cpu65c02` | `c65-emulator` |
 | The 65C02's disassembler | `old/creativision-plus` |
