@@ -13,7 +13,7 @@ Both have the menu, the debugger and `control.py`.
 
 ## Ground rules
 
-- **Code is only copied from `/aux/claude`.** What wasn't written by the owner keeps its notices, and is listed in `documents/sources.md` with its licence. Things that a build downloaded there (xemu's `via65c22.c`, for one, is in `c65-emulator`'s build directory) are not part of it.
+- **Code is only copied from `/aux/claude`.** What wasn't written by the owner keeps its notices, and is listed in `documents/development/sources.md` with its licence. Things that a build downloaded there (xemu's `via65c22.c`, for one, is in `c65-emulator`'s build directory) are not part of it.
 - **No code from outside is copied** : not the official emulator, its `ymfm` sound library, Box16, or VERA's Verilog. They are read for facts, and run for validation. Each fact used is listed in `sources.md`.
 - **The ROM is data.** See "The ROM".
 - **Where the sources disagree, the first in the list below wins.**
@@ -79,15 +79,14 @@ source/runtime/               the PC's hardware layer ; runtime/storage is its S
 source/environment/           the build system, board and PC
 source/scripts/               control.py, boardlog.py, sdimage.py, x16compare.py
 source/tests/                 test applications ; tests/sanity is phase 1's
-run/                          scripts to run the PC version
-documents/                    plan, aistatus, changes, limits, gettingstarted, hardware, sources, components/, scripts/, reference/
+documents/                    see /aux/systems/reference.md, section 9
 ```
 
 A new component goes in both `source/components/CMakeLists.txt` and `source/runtime/CMakeLists.txt`.
 
 ## The hardware, as the design needs it
 
-These go into `documents/hardware.md`, in full, in phase 2.
+These go into `documents/development/hardware.md`, in full, in phase 2.
 
 ### Timing
 
@@ -287,7 +286,7 @@ This is the first real milestone.
 - [x] The cache, transparent writes, 16 bit hop, and nibbles.
 - [x] The multiplier and accumulator.
 - [x] Line, polygon and affine helpers.
-- [x] **Done when** a test of each matches the official emulator or VERA's source, and FX demos work. (`tests/fx`, 8 of 8, and the 33 programs by FX's own author : `tests.md`. 7 differ from the official emulator, in their colours only, and for reasons in `limits.md` : ours is what VERA's source does.)
+- [x] **Done when** a test of each matches the official emulator or VERA's source, and FX demos work. (`tests/fx`, 8 of 8, and the 33 programs by FX's own author : `validation.md`. 7 differ from the official emulator, in their colours only, and for reasons in `limits.md` : ours is what VERA's source does.)
 
 ### 8. Pads and the mouse
 
@@ -321,7 +320,7 @@ This is the first real milestone.
 - [x] A tune, in place of the noise.
 - [x] VERA FX in it, on key 7.
 - [x] The menu flashed as the highlight moved. (Only the rows that change are drawn now. It draws rightly on the board.)
-- [x] `tests.md` : every program that was run successfully. (It is added to as they are.)
+- [x] `validation.md` : every program that was run successfully. (It is added to as they are.)
 
 ### 11. The menu
 
@@ -380,8 +379,9 @@ This is the first real milestone.
 
 ### 15. Documents
 
-- [x] `README.md`, `gettingstarted.md`, and `limits.md`.
-- [ ] `components/*.md`, `scripts/*.md`, and `aistatus.md` at the end.
+- [x] `README.md`, `usage.md`, and `limits.md`.
+- [x] `components/*.md`, and `tests.md`, which has the scripts.
+- [ ] `aistatus.md` at the end.
 
 ### Later, if wanted
 

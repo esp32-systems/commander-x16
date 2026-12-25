@@ -13,7 +13,7 @@
 //      DBGExecute() to run the CPU, which calls C02Execute() at full speed, with the
 //      breakpoints in c02.breakAddress[] : the CPU stops before running one. Scroll Lock
 //      stops it and shows the debugger's screen ; the runtime's -debug option starts it stopped.
-//      See documents/components/cpu65c02.md.
+//      See documents/components/cpus.md.
 //
 //      The screen is drawn in the middle of the display's frame buffer, over what is there,
 //      which is put back when it goes. While it shows, the machine should not draw

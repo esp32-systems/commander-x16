@@ -1,34 +1,34 @@
 # Status, for an AI picking this up
 
-Started 24th December 2026, so that another model (or person) can carry on. It stands alone : read this first, then `plan.md`, then the document for the part you are working on.
+Started 24th December 2026, so that another model (or person) can carry on. It stands alone : read this first, then `plans.md`, then the document for the part you are working on.
 
-**TICK EACH BOX IN `plan.md` THE MOMENT THAT PART IS DONE, BEFORE STARTING THE NEXT.** Not at the end of a phase, not several together, and without being asked. The owner has had to say this too many times.
+**TICK EACH BOX IN `plans.md` THE MOMENT THAT PART IS DONE, BEFORE STARTING THE NEXT.** Not at the end of a phase, not several together, and without being asked. The owner has had to say this too many times.
 
-Keep this file up to date : at the end of each phase, and when you finish a piece of work, change "Where it is now" and "What is left". What has changed goes in `changes.md`, once there is something to change.
+Keep this file up to date : at the end of each phase, and when you finish a piece of work, change "Where it is now" and "What is left". What has changed goes in `changes.md`.
+
+**The Commodore 128 (`/aux/systems/commodore-128`) is the reference design** for all of these emulators. `/aux/systems/reference.md` says what that is : layout, build, modules, comments, documents, and how the work is done. Follow it. What is outstanding is in `../todo.md`.
 
 ## What it is
 
 An emulator of the Commander X16 (https://www.commanderx16.com/) : a 65C02 at 8MHz, up to 2MB of banked RAM, the VERA video chip (640 x 480, two layers, 128 sprites), a YM2151, VERA's own sound, and an SD card with CMDR-DOS. It is to run on the Olimex ESP32-P4-PC (HDMI, USB keyboard, SD card) and, from the same code, on a PC with SDL3. Only the hardware layer differs : that is what "twin", or "dual system", means here. It is C, with Python scripts.
 
-It is modelled on `/aux/claude/spec-next`, by the same owner, Paul Robson. Read that project's `aistatus.md` and `plan.md` too : its framework, build system, menu and `control.py` are the base for this one.
+It is modelled on `/aux/systems/spec-next`, by the same owner, Paul Robson. Read that project's `aistatus.md` and `plans.md` too : its framework, build system, menu and `control.py` are the base for this one.
 
 ## Where it is now
 
-**It works**, on the PC and the board, at 8MHz with 59.5 frames a second : BASIC, CMDR-DOS, both layers, sprites, FX, the PSG, PCM, YM2151, pads, mouse, cartridges, card images, the shared directory, and the menu (Print Screen). 24th December 2026. There is no git repository.
+**It works**, on the PC and the board, at 8MHz with 59.5 frames a second : BASIC, CMDR-DOS, both layers, sprites, FX, the PSG, PCM, YM2151, pads, mouse, cartridges, card images, the shared directory, and the menu (Print Screen). 24th December 2026. It is a local git repository, since 25th December 2026.
 
 - Phases 1 to 11 are done. The owner has listened to the sound on the board. Phase 12 (speed) is under way. 13 (65C816) works. 14 (real programs) is under way : about 45 of the owner's and others' games and demos start and look right on the PC, and the first ten or so on the board. 15 (documents) is part done.
-- `limits.md` has the speeds, and where it differs from the official emulator on purpose. `tests.md` lists every program that was run successfully : add to it.
+- `limits.md` has the speeds, and where it differs from the official emulator on purpose. `validation.md` lists every program that was run successfully : add to it.
 - **VERA and the file system are functional, not cycle exact**, and can assume the common settings of the control registers. The owner said so. **VERA's fundamentals can be assumed not to change during a frame.**
 - **Sprite collisions are not emulated, at all**, as the owner asked. Don't work them out, or test them.
 - `MARIO-KART` (FX's author's) runs at 98%. The owner said to leave it to the end.
 
-`plan.md` has a tickbox for each part. It is the exact state.
+`plans.md` has a tickbox for each part. It is the exact state.
 
 ## What to do next
 
-Phase 12 on, then optimisation.
-
-- Not tested : cartridges and NVRAM on the board, NMI, the mouse's wheel, setting the clock, the network, `-rom`, `x16sound.py` and `x16modes.py` on the board.
+`../todo.md`, then optimisation.
 
 ## What is already known
 
@@ -64,19 +64,20 @@ Read in the source on 24th December 2026 :
 - Sprite and palette memory, and the PSG's (`$1F9C0`-`$1FFFF`), can only be written. Reading gives what was last written to video RAM there.
 - The 65C816 hasn't got the 65C02's `BBR`, `BBS`, `RMB` and `SMB`. The 65C02 here has.
 - `c65-emulator`'s build directory has xemu's code in it, with a 65C22. It was only downloaded for a test. Use `eloise`'s.
-- On the board, large arrays go on the heap, not in static memory, or it fails while starting (`/aux/claude/c65-emulator/documents/hardware.md`).
+- On the board, large arrays go on the heap, not in static memory, or it fails while starting (`/aux/claude/c65-emulator/documents/development/hardware.md`).
 - The board is `/dev/ttyACM0`, and is shared with the other projects : it has whichever was uploaded last.
 
 ## Working rules
 
 The same as `spec-next`'s, but for the first :
 
-- **Code is copied only from `/aux/claude`.** Keep its notices, and list it in `sources.md`. **Never copy code from outside**, such as the official emulator, `ymfm` or VERA's Verilog. They can be read for facts, also listed there, and run for validation.
+- Commit at the end of each stage, and push it : that is routine (the owner, 25th December 2026). There is no remote yet, so until there is, only commit.
+- **Code is copied only from `/aux/claude` and `/aux/systems`.** Keep its notices, and list it in `sources.md`. **Never copy code from outside**, such as the official emulator, `ymfm` or VERA's Verilog. They can be read for facts, also listed there, and run for validation.
 - **Go from one phase to the next without stopping, and without asking** (the owner, again, 24th December 2026). At the end, work on optimisation.
-- **Where sources disagree, the order in `plan.md` decides.** VERA's source is first. The official emulator is a comparison.
-- **Tick each part of `plan.md` the moment it is written**, before starting the next, never several at the end : the owner watches it to see what is going on. Only the "Done when" lines wait for the tests.
+- **Where sources disagree, the order in `plans.md` decides.** VERA's source is first. The official emulator is a comparison.
+- **Tick each part of `plans.md` the moment it is written**, before starting the next, never several at the end : the owner watches it to see what is going on. Only the "Done when" lines wait for the tests.
 - **On the board the CPU has core 0**, with only what must be there. Drawing, USB and any new task go on core 1.
-- **Use `spec-next`'s layout and commenting standard.** Source files start with the boxed header (Name, Purpose, Date, Author), functions have `/** @brief */`, and comments after code start in column 85.
+- **Use the C128's layout and commenting standard.** Source files start with the boxed header (Name, Purpose, Date, Author), functions have `/** @brief */`, and comments after code start in column 85.
 - Documents are in short plain sentences, with " : " before an explanation. If something the user can see changes, change its document.
 - A new part has to be added in two places : `source/components/CMakeLists.txt` (board) and `source/runtime/CMakeLists.txt` (PC).
 - Don't change anything in the other projects. Copy from a commit.
@@ -84,4 +85,4 @@ The same as `spec-next`'s, but for the first :
 
 ## What is left
 
-The boxes in `plan.md` that aren't ticked.
+`../todo.md`, and the boxes in `plans.md` that aren't ticked.

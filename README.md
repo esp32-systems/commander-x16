@@ -6,11 +6,15 @@ It has a 65C02 or 65C816 at 8MHz, 512K or 2MB of banked RAM, VERA (layers, sprit
 
 | Start with | |
 | --- | --- |
-| `documents/gettingstarted.md` | Building it, running it, and its menu |
+| `documents/usage.md` | Building it, running it, and its menu |
 | `documents/limits.md` | What is different from a real X16, and its speeds |
-| `documents/tests.md` | Programs that have been run |
-| `documents/hardware.md` | The X16's hardware |
-| `documents/sources.md` | Where facts and code are from |
-| `documents/plan.md`, `aistatus.md` | What is done, and for whoever works on it next |
+| `documents/todo.md` | What is still to be done |
+| `documents/enhancements.md` | What it has that a real one doesn't |
+| `documents/validation.md` | Programs that have been run |
+| `documents/development/hardware.md` | The X16's hardware |
+| `documents/development/sources.md` | Where facts and code are from |
+| `documents/components` | Each part of the emulator |
+| `documents/development/tests.md` | The scripts, and the tests |
+| `documents/development/changes.md`, `plans.md`, `aistatus.md` | What is done, and for whoever works on it next |
 
-The X16's ROM, which is built in, isn't free to publish : see `documents/sources.md`.
+The X16's ROM, which is built in, isn't free to publish : see `documents/development/sources.md`.

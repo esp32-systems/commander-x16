@@ -25,7 +25,7 @@ The clones and downloads are in `build/`, which isn't kept.
 | --- | --- |
 | https://github.com/visual-trials/X16-Hardware-Tests at `172f4dc` (MIT) | FX's author's tests and demos |
 | https://github.com/Klaus2m5/6502_65C02_functional_tests at `7954e2d` | The CPU's tests. The sanity test's Makefile downloads them |
-| https://github.com/X16Community/x16-demo and others | `tests.md` has those that were run |
+| https://github.com/X16Community/x16-demo and others | `validation.md` has those that were run |
 
 ## Code from elsewhere
 
@@ -49,4 +49,4 @@ Those have these parts, that others wrote :
 | `components/storage/src/usbkey.c` | By Veselin Sladkov and the owner. It has no licence notice |
 | TinyUSB, ESP-IDF, esp_codec_dev | Downloaded when building |
 
-`documents/reference/rom.bin` is the X16's ROM, R49, from the official emulator's download. It is data, and **not free to publish** : `plan.md`, "The ROM".
+`documents/reference/rom.bin` is the X16's ROM, R49, from the official emulator's download. It is data, and **not free to publish** : `plans.md`, "The ROM".
