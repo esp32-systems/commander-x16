@@ -349,7 +349,7 @@ This is the first real milestone.
 
 ### 14. Compatibility
 
-- [ ] The programs already tried. No others are needed, nor MIDI (the owner, 25th December 2026).
+- [ ] The programs already tried.
   - [x] The owner's choice so far : the Super Mario Kart and Wolfenstein 3D demos, Matt Heffernan's programs, and what is seen on YouTube.
   - [x] Loading into video RAM from the shared directory never ended : found by Chase Vault, and fixed. `x16dos.py` tests it.
   - [x] Chase Vault, Gyre & Gimble and the Super Mario Kart demo : compared on the PC, and run and played on the board at 8MHz.
