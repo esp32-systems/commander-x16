@@ -12,7 +12,7 @@ Keep this file up to date : at the end of each phase, and when you finish a piec
 
 An emulator of the Commander X16 (https://www.commanderx16.com/) : a 65C02 at 8MHz, up to 2MB of banked RAM, the VERA video chip (640 x 480, two layers, 128 sprites), a YM2151, VERA's own sound, and an SD card with CMDR-DOS. It is to run on the Olimex ESP32-P4-PC (HDMI, USB keyboard, SD card) and, from the same code, on a PC with SDL3. Only the hardware layer differs : that is what "twin", or "dual system", means here. It is C, with Python scripts.
 
-It is modelled on `/aux/systems/spec-next`, by the same owner, Paul Robson. Read that project's `aistatus.md` and `plans.md` too : its framework, build system, menu and `control.py` are the base for this one.
+It is modelled on `/aux/systems/spectrum-next`, by the same owner, Paul Robson. Read that project's `aistatus.md` and `plans.md` too : its framework, build system, menu and `control.py` are the base for this one.
 
 ## Where it is now
 
@@ -69,7 +69,7 @@ Read in the source on 24th December 2026 :
 
 ## Working rules
 
-The same as `spec-next`'s, but for the first :
+The same as `spectrum-next`'s, but for the first :
 
 - Commit at the end of each stage, and push it : that is routine (the owner, 25th December 2026). It is https://github.com/esp32-systems/commander-x16, which is private. GitHub builds each push, and makes the releases : `github.md`, which says what to check first.
 - **Code is copied only from `/aux/claude` and `/aux/systems`.** Keep its notices, and list it in `sources.md`. **Never copy code from outside**, such as the official emulator, `ymfm` or VERA's Verilog. They can be read for facts, also listed there, and run for validation.

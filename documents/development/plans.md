@@ -2,7 +2,7 @@
 
 **Status : written 24th December 2026. The owner said to continue the same day, and phase 1 is started.** What was decided, and what is still to be answered, is in "Decisions", at the end.
 
-An emulator of the Commander X16 (https://www.commanderx16.com/). It is a twin design, modelled on `spec-next` : one set of library code, which runs in two places.
+An emulator of the Commander X16 (https://www.commanderx16.com/). It is a twin design, modelled on `spectrum-next` : one set of library code, which runs in two places.
 
 - **On the board** : the Olimex ESP32-P4-PC, with HDMI, a USB keyboard, mouse and gamepads, and the SD card.
 - **On the PC** : the same code in an SDL3 window, the SD card being a directory. Only the hardware layer differs.
@@ -18,7 +18,7 @@ Both have the menu, the debugger and `control.py`.
 - **The ROM is data.** See "The ROM".
 - **Where the sources disagree, the first in the list below wins.**
 - **Accuracy** : VERA and the file system are **functional, not cycle exact** (the owner, 24th December 2026). The picture is drawn a line at a time, with the registers as they are at that line. The common settings of the control registers are what is made to work, and made quick. Unusual ones can be approximate, or left out, and are then listed in `limits.md`. The aim is that BASIC, CMDR-DOS, and X16 games and demos run properly at the right speed.
-- **Style** : the layout and commenting standard of `spec-next` and `aquarius-plus`. The boxed file header, `/** @brief */` comments, one component per chip, documents in short plain sentences. C, with Python scripts.
+- **Style** : the layout and commenting standard of `spectrum-next` and `aquarius-plus`. The boxed file header, `/** @brief */` comments, one component per chip, documents in short plain sentences. C, with Python scripts.
 
 ## The sources, in order
 
@@ -46,17 +46,17 @@ Both have the menu, the debugger and `control.py`.
 
 ## What is reused
 
-`spec-next` is the base. Copy from a commit (`b77d58e`), and don't change anything there.
+`spectrum-next` is the base. Copy from a commit (`b77d58e`), and don't change anything there.
 
 | Part | From | Changes |
 | --- | --- | --- |
-| Build system, SDL3 runtime, layout, `common`, `display`, `usb`, `hid`, `keyboard`, `sound`, `storage`, `control` | `spec-next` | Names, and the machine's commands in `control`. `display` needs 480 lines (below) |
-| SD card by SPI, from an image file | `spec-next` : `next_sdcard.c` | VERA's registers in front of it |
-| Queueing the picture for core 1 | `spec-next` : `next_video.c`, and `aquarius-plus` : `aqvideo` | The method, not the code |
-| Menu, settings | `spec-next` | New contents |
+| Build system, SDL3 runtime, layout, `common`, `display`, `usb`, `hid`, `keyboard`, `sound`, `storage`, `control` | `spectrum-next` | Names, and the machine's commands in `control`. `display` needs 480 lines (below) |
+| SD card by SPI, from an image file | `spectrum-next` : `next_sdcard.c` | VERA's registers in front of it |
+| Queueing the picture for core 1 | `spectrum-next` : `next_video.c`, and `aquarius-plus` : `aqvideo` | The method, not the code |
+| Menu, settings | `spectrum-next` | New contents |
 | 65C02, its tests and its X16 memory map | `c65-emulator` : `cpu65c02`, `tests/test65c02` | None planned for the core. It passes Dormann's tests |
 | 65C02 disassembler | `old/creativision-plus` : `c02_disassemble.c` | |
-| Debugger | `spec-next`'s, with the 65C02's registers | VERA and the banks |
+| Debugger | `spectrum-next`'s, with the 65C02's registers | VERA and the banks |
 | 65C816 | `old/x65` : `cpu65816` | The X16's memory map. It passes 157,011 single step tests |
 | 65C22 | `eloise` : `machine/library/via` | None planned |
 | FM sound | `old/x65` : `sgu1` | It isn't a YM2151. What it teaches is how to make FM quick on this chip |
@@ -69,7 +69,7 @@ New : VERA (video, FX, PSG, PCM), the YM2151, the SMC and clock, and the machine
 Makefile                      top level : build, clean, emulators
 source/x16/                   the application : main.c, help.txt, Makefile, CMakeLists.txt
 source/components/
-    common display usb hid keyboard sound storage network control      from spec-next
+    common display usb hid keyboard sound storage network control      from spectrum-next
     cpu65c02/ cpu65816/       the CPUs ; and the debugger
     via/                      from eloise
     vera/                     NEW : registers and memory, FX, layers, sprites, PSG, PCM, SPI
@@ -119,7 +119,7 @@ The KERNAL needs the VIA, I2C, the SMC, the clock and VERA before it prints anyt
 
 ### The SD card
 
-The X16 reads sectors, by SPI, so the card is **an image file** (`.img`, FAT32) on the board's own card, as `spec-next` does. An image is awkward for one program from the PC, so phase 9 also has a **shared directory** : the KERNAL's file calls are caught, and use a directory of the board's card. The official emulator calls this HostFS.
+The X16 reads sectors, by SPI, so the card is **an image file** (`.img`, FAT32) on the board's own card, as `spectrum-next` does. An image is awkward for one program from the PC, so phase 9 also has a **shared directory** : the KERNAL's file calls are caught, and use a directory of the board's card. The official emulator calls this HostFS.
 
 ### The ROM
 
@@ -135,7 +135,7 @@ R49 (November 2025) is the newest release, and comes in the official emulator's 
 | --- | --- |
 | 0 | The CPU, and what it touches : memory, VIA, VERA's registers and ports, SD card, SMC |
 | 1 | **All the drawing**, copying it to the display, USB, playing the sound |
-| To be decided by phase 1 | Making the sound. `spec-next` does it on core 0. The YM2151 may be too much for either |
+| To be decided by phase 1 | Making the sound. `spectrum-next` does it on core 0. The YM2151 may be too much for either |
 
 Video on core 1 is the design from the start, not something to fall back on. The CPU never waits for it : if a frame isn't drawn in time, the next one isn't drawn.
 
@@ -172,7 +172,7 @@ So **the 65C02 alone fits, with room to spare.** But that doesn't answer the que
 
 - Dormann's tests stay in one place, do no I/O, and hardly touch PSRAM. An X16 program writes to VERA constantly, and changes banks.
 - The display reads its frame buffer from the same PSRAM all the time, and core 1 writes to it.
-- The drawing is twice the lines of `spec-next`, whose worst pictures needed 48ms for a frame. There are 16.8ms here.
+- The drawing is twice the lines of `spectrum-next`, whose worst pictures needed 48ms for a frame. There are 16.8ms here.
 - Nobody has made a YM2151 here. The nearest is `old/x65`'s FM chip, which took 30% of a core at its busiest, after a lot of work.
 
 ## Validation
@@ -183,7 +183,7 @@ The official emulator is a second opinion, not the reference. It is run, never c
 - It has gaps : raster effects in the middle of a line need `-midline-effects`, and it calls its 65C816 experimental. Where the two differ, VERA's source says which is right.
 - The YM2151 is compared with the `-wav` recordings, by spectrum and envelope.
 - The ROM's own tests (`x16-rom/test`) are run as programs.
-- Tests of ours that check pictures do it against a separate model, as `spec-next`'s do.
+- Tests of ours that check pictures do it against a separate model, as `spectrum-next`'s do.
 
 ## Keys
 
@@ -193,7 +193,7 @@ The official emulator is a second opinion, not the reference. It is run, never c
 | Scroll Lock | The debugger |
 | Ctrl-Escape | Reset |
 
-As in `spec-next`. On a real X16, Ctrl-Alt-Print Screen is the NMI (it goes back to BASIC), so with Ctrl and Alt held it is passed on. The X16's other special keys (Pause for RUN/STOP) are left alone.
+As in `spectrum-next`. On a real X16, Ctrl-Alt-Print Screen is the NMI (it goes back to BASIC), so with Ctrl and Alt held it is passed on. The X16's other special keys (Pause for RUN/STOP) are left alone.
 
 ## Phases
 
@@ -205,7 +205,7 @@ A test program for the board, `source/tests/sanity`. There is no X16 yet : only 
 
 **The CPU, on core 0.** Each is flat out, in MHz, and is a loop written with 64tass :
 
-- [x] The framework copied from `spec-next`, enough to start the board and show something. (`testdisplay` builds for both, and runs on the board : 62 or 63 updates a second.)
+- [x] The framework copied from `spectrum-next`, enough to start the board and show something. (`testdisplay` builds for both, and runs on the board : 62 or 63 updates a second.)
 - [x] Dormann's tests again, to get the 20.7MHz. (20.6 and 20.8, with the display on. Both pass.)
 - [x] Ordinary code in fixed RAM : zero page, `(zp),Y`, calls, branches. (23.5MHz.)
 - [x] Code running in banked ROM, and in banked RAM, changing bank often. (13.4MHz, changing every 80 cycles. 16K of ROM code with no loops 20.4MHz, 256K of it 17.3MHz.)
@@ -238,7 +238,7 @@ What can be tried, in this order, before calling it red : the pages used most in
 
 ### 2. Framework and facts
 
-- [x] The rest of `spec-next`'s framework copied and renamed, without its machine.
+- [x] The rest of `spectrum-next`'s framework copied and renamed, without its machine.
 - [x] `hardware.md`, in full : every register of VERA, VIA, SMC, clock and YM2151, with reset values.
 - [x] `sources.md` : where each fact came from, and what was copied from where.
 - [x] The official emulator running here, and controlled by `x16compare.py`.
@@ -402,7 +402,7 @@ This is the first real milestone.
 
 Made :
 
-- A twin, modelled on `spec-next`, for the ESP32-P4-PC and the PC.
+- A twin, modelled on `spectrum-next`, for the ESP32-P4-PC and the PC.
 - Code comes only from `/aux/claude`. Other code is for facts and validation.
 - 8MHz on the board is a requirement, and is checked first.
 - Drawing is on core 1.
