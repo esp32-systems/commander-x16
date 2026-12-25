@@ -71,7 +71,7 @@ Read in the source on 24th December 2026 :
 
 The same as `spectrum-next`'s, but for the first :
 
-- Commit at the end of each stage, and push it : that is routine (the owner, 25th December 2026). It is https://github.com/esp32-systems/commander-x16, which is private. GitHub builds each push, and makes the releases : `github.md`, which says what to check first.
+- Commit at the end of each stage, and push it : that is routine (the owner, 25th December 2026). It is https://github.com/esp32-systems/commander-x16, which is public. GitHub builds each push, and makes the releases : `github.md`, which says what to check first.
 - **Code is copied only from `/aux/claude` and `/aux/systems`.** Keep its notices, and list it in `sources.md`. **Never copy code from outside**, such as the official emulator, `ymfm` or VERA's Verilog. They can be read for facts, also listed there, and run for validation.
 - **Go from one phase to the next without stopping, and without asking** (the owner, again, 24th December 2026). At the end, work on optimisation.
 - **Where sources disagree, the order in `plans.md` decides.** VERA's source is first. The official emulator is a comparison.
