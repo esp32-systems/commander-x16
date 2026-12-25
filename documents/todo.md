@@ -11,8 +11,7 @@ Outstanding work only. **When something is done, take it out of here**, and tick
 
 **Only when the owner says that it can be used.**
 
-- The ROM, which is now read from `/roms/x16/` on the SD card : starting with it, the list when it is missing, and `control.py roms`.
-- Upload the latest version. The C128's display and storage changes have only been compiled for it.
+- The list of ROMs, when one is missing from the SD card.
 - A profile of real programs (`control.py profile`), then make what is slow faster.
 - `MARIO-KART` does 7.87MHz of 8. The owner said to leave it to the end.
 - Second Reality at 219-243 seconds (was 7.6MHz) and 469-493 (was 6.6MHz) : measure them again.
