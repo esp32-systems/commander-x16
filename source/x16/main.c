@@ -61,8 +61,7 @@ static const char *programFile = NULL,*typeText = NULL;                         
 static int testNumber = 0;                                                          // -testnumber
 static bool runProgram = false;                                                     // -run
 
-extern const uint8_t x16_rom[];                                                     // The ROM, built in
-extern const uint32_t x16_rom_size;
+static ROMFILE rom[] = { { "rom.bin",0x40000 },{ NULL } };              // The ROM
 
 /**
  * @brief      Read the command line (the runtime's ; the board has none).
@@ -173,10 +172,16 @@ static bool _SaveMemory(void) {
 }
 
 /**
- * @brief      The ROM, or another.
+ * @brief      The ROM, from the storage, or -rom's.
  */
 static bool _LoadROM(void) {
-    if (romFile == NULL) { X16LoadROM(x16_rom,x16_rom_size);return true; }
+    if (romFile == NULL) {
+        CTLSetWaiting(true);
+        if (!ROMLoad("x16",rom,CTLUpdate)) return false;
+        X16LoadROM(rom[0].data,rom[0].size);ROMFree(&rom[0]);
+        CTLSetWaiting(false);
+        return true;
+    }
     int size;
     uint8_t *data = _ReadFile(romFile,X16_ROM_BANKS * 16384,&size);
     if (data == NULL) return false;

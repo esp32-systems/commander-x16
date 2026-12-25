@@ -49,4 +49,4 @@ Those have these parts, that others wrote :
 | `components/storage/src/usbkey.c` | By Veselin Sladkov and the owner. It has no licence notice |
 | TinyUSB, ESP-IDF, esp_codec_dev | Downloaded when building |
 
-`documents/reference/rom.bin` is the X16's ROM, R49, from the official emulator's download. It is data, and **not free to publish** : `plans.md`, "The ROM".
+The X16's ROM, R49, isn't in the repository, or built in : `../roms.md`. It is **not free to publish** : `plans.md`, "The ROM".

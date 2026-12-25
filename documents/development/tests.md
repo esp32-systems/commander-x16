@@ -5,6 +5,7 @@ Python 3 programs, in `source/scripts`, run on the PC. The start of each says ho
 | Script | Does |
 | --- | --- |
 | `control.py` | Controls the emulator, on the board, or the PC with `-r` |
+| `getroms.py [directory]` | Gets the ROM from its own project, and checks it : [roms.md](../roms.md) |
 | `boardlog.py` | Shows the board's log for a time, resetting it first |
 | `bin2c.py` | Makes a C file of a binary one. The build uses it for the ROM |
 | `sdimage.py` | Makes SD card images, looks in them, and puts files in them |

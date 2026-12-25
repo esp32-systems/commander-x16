@@ -44,18 +44,13 @@ __pycache__/
 .DS_Store
 Thumbs.db
 #
-#       Made from the files in documents/reference by the Makefile.
-#
-next_rom.c
-#
 #       The PC version's SD card.
 #
 source/runtime/storage/
 #
-#       The X16's ROM : not free to publish (documents/sources.md). rom.c is made from it.
+#       The ROM is not free to publish (documents/roms.md).
 #
 documents/reference/rom.bin
-rom*.c
 #
 #       What a cartridge keeps, left where it was run.
 #

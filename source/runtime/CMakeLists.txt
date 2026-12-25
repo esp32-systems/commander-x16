@@ -51,7 +51,7 @@ add_compile_options(-Wall -Wno-unused-variable -Wno-unused-function -Werror -Wno
 include_directories(include)
 set(LIBDIR ${ROOTDIR}/components)
 include_directories(${LIBDIR}/include)
-foreach(part common display usb keyboard hid sound storage cpu65c02 cpu65816 via vera ym2151 x16 network control)
+foreach(part common display usb keyboard hid sound storage roms cpu65c02 cpu65816 via vera ym2151 x16 network control)
     include_directories(${LIBDIR}/${part}/include)
 endforeach()
 
@@ -93,6 +93,7 @@ file(GLOB_RECURSE SHARED_LIB
     "${LIBDIR}/common/src/font.c"
     "${LIBDIR}/keyboard/src/*.c"
     "${LIBDIR}/hid/src/*.c"
+    "${LIBDIR}/roms/src/*.c"
     "${LIBDIR}/cpu65c02/src/*.c"
     "${LIBDIR}/cpu65816/src/*.c"
     "${LIBDIR}/via/src/*.c"

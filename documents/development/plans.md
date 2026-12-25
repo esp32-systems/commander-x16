@@ -123,7 +123,7 @@ The X16 reads sectors, by SPI, so the card is **an image file** (`.img`, FAT32) 
 
 ### The ROM
 
-R49 (November 2025) is the newest release, and comes in the official emulator's download, as `rom.bin`. It goes in `documents/reference/`, and is built in. A `rom.bin` on the storage is used instead, if there is one.
+R49 (November 2025) is the newest release, and comes in the official emulator's download, as `rom.bin`. It goes in `/roms/x16/` on the SD card (`../roms.md`). It was built in until 25th December 2026.
 
 **Its licence matters if this is ever published.** The KERNAL and BASIC are Commodore's and Microsoft's, and the X16 project's licence is for use "in the context of the X16 computer". This project is local, so it doesn't matter yet.
 
@@ -414,7 +414,7 @@ Assumed, unless the owner says otherwise :
 
 - The 65C02 is the CPU, and the 65C816 an option.
 - Both an SD card image and a shared directory.
-- The R49 ROM is built in, while this stays local.
+- The R49 ROM isn't built in : `../roms.md`.
 - 2MB of banked RAM to start with, as it costs nothing here.
 
 To be answered by phase 1 : which core makes the sound, whether one copy of video RAM is enough, and whether pixels are mixed.

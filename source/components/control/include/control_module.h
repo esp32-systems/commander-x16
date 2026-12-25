@@ -14,3 +14,4 @@
 #include "common_module.h"
 
 void CTLUpdate(void);                                                               // Do any commands that have come.
+void CTLSetWaiting(bool on);                                                        // There is no machine yet : only files, and pictures

@@ -18,4 +18,4 @@ It has a 65C02 or 65C816 at 8MHz, 512K or 2MB of banked RAM, VERA (layers, sprit
 | `documents/development/tests.md` | The scripts, and the tests |
 | `documents/development/changes.md`, `plans.md`, `aistatus.md` | What is done, and for whoever works on it next |
 
-The X16's ROM, which is built in, isn't free to publish : see `documents/development/sources.md`.
+The X16's ROM isn't here, as it isn't free to publish : `documents/roms.md` says where to get it, and where it goes.

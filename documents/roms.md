@@ -1,6 +1,16 @@
 # ROMs
 
-One, which is built in, from `documents/reference/rom.bin`. It isn't in the repository.
+The X16 needs one. It isn't in the repository, or built in.
+
+## Where they go
+
+**`/roms/x16/` on the SD card**, each as a file of its own, with the name it has below. Download them, make the two directories, and put them there. There is nothing to build or join.
+
+- If any is missing, or is the wrong size, the display lists it. It starts by itself when they are all there.
+- Or fetch them on the PC (below), and send them to a board that is running, even one that is waiting for them : `python3 source/scripts/control.py roms`.
+- **On the PC** the "SD card" is the `-storage` directory, so it is `roms/x16/` in that. If they aren't there, `build/roms/x16/`, beside the program, is looked in. That is where `getroms.py` puts them.
+
+## What is needed
 
 | File | Bytes | What it is | SHA-256 |
 | --- | --- | --- | --- |
@@ -10,10 +20,10 @@ One, which is built in, from `documents/reference/rom.bin`. It isn't in the repo
 
 From the X16's own project, https://github.com/X16Community/x16-rom/releases/tag/r49 : `Release.R49.ROM.Image.zip` (SHA-256 `95b4e3566fa44f23dda9c8295b18a5fa9ea297e5db49dc978ae241e6114e39aa`).
 
+Take `rom.bin` out of it, and put it in the directory above. Or this does it, to `build/roms/x16`, and checks it :
+
 ```
-mkdir -p documents/reference
-curl -L -o /tmp/r49.zip https://github.com/X16Community/x16-rom/releases/download/r49/Release.R49.ROM.Image.zip
-unzip -j /tmp/r49.zip '*rom.bin' -d documents/reference
+python3 source/scripts/getroms.py
 ```
 
 The official emulator's R49 download, https://github.com/X16Community/x16-emulator/releases/tag/r49, has the same one. Both were compared on 25th December 2026. Use R49, not the `master` branch.

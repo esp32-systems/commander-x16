@@ -11,6 +11,7 @@ What is different from a real one is in `limits.md`.
 
 ## What you need
 
+- **The X16's ROM**, which isn't included : it goes in `/roms/x16/` on the SD card. `python3 source/scripts/getroms.py` gets it for the PC. See `roms.md`.
 - For the PC : make, CMake, a C compiler, Python 3, and SDL3's development files.
 - For the board : PlatformIO. The first build downloads ESP-IDF, a few GB.
 - For `control.py` with the board : pyserial (`pip install pyserial`).
