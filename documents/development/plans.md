@@ -349,7 +349,7 @@ This is the first real milestone.
 
 ### 14. Compatibility
 
-- [ ] A list of programs agreed with the owner : games, demos, tools, and music. On the PC, with pictures compared, then a selection on the board.
+- [ ] The programs already tried. No others are needed, nor MIDI (the owner, 25th December 2026).
   - [x] The owner's choice so far : the Super Mario Kart and Wolfenstein 3D demos, Matt Heffernan's programs, and what is seen on YouTube.
   - [x] Loading into video RAM from the shared directory never ended : found by Chase Vault, and fixed. `x16dos.py` tests it.
   - [x] Chase Vault, Gyre & Gimble and the Super Mario Kart demo : compared on the PC, and run and played on the board at 8MHz.
@@ -358,15 +358,12 @@ This is the first real milestone.
   - [x] `XMAS2020`, `MAKEWAVE` and `ZOOMTEXT` : why they stop. (They crash in the official emulator too. They are for the machine of 2020.)
   - [x] Dark Delve, Maelstrom and Moria8 (the owner's links) : their titles are the same as the official emulator's.
   - [ ] The same three on the board, played.
-  - [ ] The owner's four files from the forum (5348, 5342, 5146, 5208) : the owner has to download them.
   - [x] XDOD, Alter Ego and BlastGrid (the owner's links) : the same as the official emulator's, on the PC.
   - [ ] The same three on the board, played.
-  - [ ] Grid Guard : the owner has to download it, the site refuses scripts. Contra has no ready built program, and needs the NES cartridge's data.
   - [x] The owner's downloads, first 14, compared on the PC : all start, and look the same.
   - [x] Wolfenstein 3D, Soul Crystal, STNICCC and four of the films, on the PC. (STNICCC stops in both.)
   - [x] The last two, `ALBUQUERQUE` and the new year one, and Petaxian, on the PC.
   - [x] Grid Guard, Tomb of Anneis, Laserforce, TransportX16, Metal Gear and Tenebra (the owner's), on the PC.
-  - [ ] A selection of the owner's downloads on the board.
   - [x] Second Reality on the board, all of it : it runs. What is slow is below.
   - [x] Second Reality's opening drew 30 of 60 frames : a border at the sides took the slow way. Quick now : 58.5 of 59.5.
   - [ ] BlastGrid's story scene, the same : 45 of 60, from 20. The rest of it.
@@ -375,7 +372,6 @@ This is the first real milestone.
   - [ ] Short dips to 7.6MHz when core 0 isn't full, as it loads.
   - [x] `control.py` : a silence of 10 seconds ended the board's link. It now starts it again.
   - [x] Second Reality (the owner's link) : runs through on the PC.
-  - [ ] More games, and music.
 
 ### 15. Documents
 
@@ -385,7 +381,7 @@ This is the first real milestone.
 
 ### Later, if wanted
 
-- [ ] The serial bus, and disk images. The UEXT connector's UART as a serial card. MIDI.
+- [ ] The serial bus, and disk images. The UEXT connector's UART as a serial card.
 
 ## Risks
 
