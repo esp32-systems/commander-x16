@@ -18,15 +18,16 @@
 
 #define KEY_ESCAPE      (0x29)                                                      // USB codes
 #define KEY_PRINT       (0x46)
+#define KEY_F12         (0x45)
 
 #define ANY_CTRL        (0x11)                                                      // Modifiers' bits
 #define ANY_ALT         (0x44)
 
-static volatile bool resetWanted = false;
+static volatile bool resetWanted = false,turboWanted = false;
 
 /**
  * @brief      A key has gone down or up (this is called from the keyboard's task). Print Screen is
- *             the menu, or with Ctrl and Alt the X16's NMI. Ctrl-Escape resets.
+ *             the menu, or with Ctrl and Alt the X16's NMI. Ctrl-Escape resets, and Ctrl-F12 is turbo.
  */
 static void _KeyChanged(uint8_t usbCode,uint8_t modifiers,bool isDown) {
     const bool ctrl = (modifiers & ANY_CTRL) != 0,alt = (modifiers & ANY_ALT) != 0;
@@ -35,6 +36,7 @@ static void _KeyChanged(uint8_t usbCode,uint8_t modifiers,bool isDown) {
     #ifdef CPU_DEBUGGER
     if (isDown && DBGIsStopped()) return;                                           // They are the debugger's.
     #endif
+    if (isDown && usbCode == KEY_F12 && ctrl) { turboWanted = true;return; }
     X16KeyChanged(usbCode,modifiers,isDown);
 }
 
@@ -52,6 +54,7 @@ static bool _Take(volatile bool *wanted) {
 }
 
 bool INPResetWanted(void) { return _Take(&resetWanted); }
+bool INPTurboWanted(void) { return _Take(&turboWanted); }
 
 /**
  * @brief      A pad's buttons, as the X16 has them. (The ROM makes one of the keyboard itself, so the

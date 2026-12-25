@@ -20,10 +20,10 @@ What is different from a real one is in `limits.md`.
 
 ```
 make -C source/x16 emulator                     build it, as build/x16
-build/x16 -storage mycard -prg game.prg -run    run a program
+build/x16 -storage mycard -load game.prg        run a program
 ```
 
-`-storage` is the directory its files are in : the current one, if not given. The options are listed by `source/x16/help.txt`. The most useful are `-prg`, `-run`, `-type`, `-c816`, `-cart` and `-sdcard`.
+`-storage` is the directory its files are in : the current one, if not given. The options are listed by `source/x16/help.txt`. The most useful are `-load`, `-prg`, `-type`, `-c816`, `-cart` and `-sdcard`.
 
 ## Running it on the board
 
@@ -43,6 +43,7 @@ Device 8 is that directory, so `DOS"$`, `LOAD`, `SAVE` and `DOS"CD:` all work on
 | --- | --- |
 | Print Screen | The menu |
 | Ctrl and Escape | Reset |
+| Ctrl and F12 | Turbo, as fast as it can go, on or off |
 | Scroll Lock | Stop, in the debugger. Again : run |
 
 Everything else is the X16's.

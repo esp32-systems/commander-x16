@@ -2,8 +2,6 @@
 
 The emulator runs on the Olimex ESP32-P4-PC board, or on a Windows PC. Either way you need two things: the emulator itself, and the X16's ROM. The ROM is not included, because it is copyright. It is one file, `rom.bin`, and `roms.md` says where to download it.
 
-There are no ready-made downloads of this one yet. Until there are, `usage.md` explains how to build it.
-
 ## Installing it on the board
 
 The download for the board contains a file called `x16-board.bin`. You copy this to the board over USB with a program called esptool. There are three ways to do this. If you aren't sure, use the first.

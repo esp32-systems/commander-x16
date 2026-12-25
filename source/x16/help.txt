@@ -5,6 +5,7 @@
   -c816            have a 65C816, not a 65C02
   -prg <file>      put a program, a file on the PC, in memory
   -run             and run it
+  -load <file>     the same as -prg and -run
   -type <text>     type this ; \n is RETURN
   -test <file>     run a program instead of the ROM, until its STP
   -shared <dir>    device 8 is this directory of the storage, not all of it

@@ -4,6 +4,13 @@ What has changed, newest first. What was done before this was started is in `pla
 
 ## 25th December 2026
 
+### GitHub builds it, and it is as the reference says
+
+- A Linux version, a Windows one, and a file for the board, on each push, and a release for each tag. `github.md`.
+- It is under the MIT licence, with the parts by others in `NOTICE`. `install.md` says how to put it on the board or run it on Windows.
+- ROMs are loaded into PSRAM, so the internal memory is left for the machine.
+- The menu's keys follow the reference : Ctrl-F12 is turbo. `-load` runs a program, as on the others.
+
 ### ROMs are files on the SD card
 
 - They aren't built in. Each is a file in `/roms/x16/`, read when it starts (`components/roms`). It lists any that are missing, and waits. `../roms.md`.

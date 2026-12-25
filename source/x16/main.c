@@ -9,8 +9,8 @@
 // *******************************************************************************************
 // *******************************************************************************************
 //
-//      Runs the X16 in real time. Print Screen opens its menu, Ctrl and Escape reset it, and Scroll Lock
-//      stops it, in the debugger (the runtime's -debug starts it stopped).
+//      Runs the X16 in real time. Print Screen opens its menu, Ctrl and Escape reset it, Ctrl and F12 are
+//      turbo, and Scroll Lock stops it, in the debugger (the runtime's -debug starts it stopped).
 //
 //      In the runtime, these options can be given too (help.txt) :
 //
@@ -27,6 +27,7 @@
 //          -prg <file>         Put a program (on the PC) in memory once BASIC is ready : its first two
 //                              bytes are the address
 //          -run                and run it : RUN, or SYS if it isn't at $0801
+//          -load <file>        The same as -prg and -run
 //          -test <file>        Put a program (on the PC) in memory before anything runs, and start it
 //                              instead of the ROM. It ends with STP, or RTS
 //          -testnumber <n>     Put this in $30 first, to say which test
@@ -61,7 +62,7 @@ static const char *programFile = NULL,*typeText = NULL;                         
 static int testNumber = 0;                                                          // -testnumber
 static bool runProgram = false;                                                     // -run
 
-static ROMFILE rom[] = { { "rom.bin",0x40000 },{ NULL } };              // The ROM
+static ROMFILE rom[] = { { "rom.bin",0x40000 },{ NULL } };                          // The ROM
 
 /**
  * @brief      Read the command line (the runtime's ; the board has none).
@@ -90,6 +91,7 @@ static void _Options(void) {
         if (strcmp(option,"-test") == 0) testFile = value;
         if (strcmp(option,"-testnumber") == 0) testNumber = atoi(value);
         if (strcmp(option,"-prg") == 0) programFile = value;
+        if (strcmp(option,"-load") == 0) { programFile = value;runProgram = true; }
         if (strcmp(option,"-type") == 0) typeText = value;
         if (strcmp(option,"-dump") == 0) dumpFile = value;
         if (strcmp(option,"-wav") == 0 && !X16StartRecording(value)) LOG("Can't write %s",value);
@@ -246,6 +248,7 @@ int MAINPROGRAM(void) {
         if (enough) break;
         INPUpdate();
         if (INPResetWanted()) X16Reset(true);
+        if (INPTurboWanted()) X16SetSpeed(X16GetSpeed() == 1 ? 0 : 1);
         if (testFile != NULL && X16IsStopped()) break;
         #ifdef RUNTIME
         if (X16IsOff()) {                                                           // POWEROFF closes it.

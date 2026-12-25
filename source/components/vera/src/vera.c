@@ -23,6 +23,10 @@
 #ifndef RUNTIME
 #include "esp_heap_caps.h"
 #endif
+#ifdef _WIN32
+#include <malloc.h>
+#define aligned_alloc(align,size) _aligned_malloc(size,align)                       // (It is never freed.)
+#endif
 
 VERA vera;
 VERASPI veraSPI = NULL;

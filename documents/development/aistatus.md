@@ -6,7 +6,7 @@ Started 24th December 2026, so that another model (or person) can carry on. It s
 
 Keep this file up to date : at the end of each phase, and when you finish a piece of work, change "Where it is now" and "What is left". What has changed goes in `changes.md`.
 
-**The Commodore 128 (`/aux/systems/commodore-128`) is the reference design** for all of these emulators. `/aux/systems/reference.md` says what that is : layout, build, modules, comments, documents, and how the work is done. Follow it. What is outstanding is in `../todo.md`.
+**The Commodore 128 (`/aux/systems/commodore-128`) is the reference design** for all of these emulators. `/aux/systems/common/reference.md` says what that is : layout, build, modules, comments, documents, and how the work is done. Follow it. What is outstanding is in `../todo.md`.
 
 ## What it is
 
@@ -71,7 +71,7 @@ Read in the source on 24th December 2026 :
 
 The same as `spec-next`'s, but for the first :
 
-- Commit at the end of each stage, and push it : that is routine (the owner, 25th December 2026). There is no remote yet, so until there is, only commit.
+- Commit at the end of each stage, and push it : that is routine (the owner, 25th December 2026). It is https://github.com/esp32-systems/commander-x16, which is private. GitHub builds each push, and makes the releases : `github.md`, which says what to check first.
 - **Code is copied only from `/aux/claude` and `/aux/systems`.** Keep its notices, and list it in `sources.md`. **Never copy code from outside**, such as the official emulator, `ymfm` or VERA's Verilog. They can be read for facts, also listed there, and run for validation.
 - **Go from one phase to the next without stopping, and without asking** (the owner, again, 24th December 2026). At the end, work on optimisation.
 - **Where sources disagree, the order in `plans.md` decides.** VERA's source is first. The official emulator is a comparison.

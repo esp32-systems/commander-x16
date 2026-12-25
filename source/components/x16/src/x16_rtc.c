@@ -17,6 +17,9 @@
 #include <string.h>
 #include "x16_local.h"
 #include "storage_module.h"
+#ifdef _WIN32
+#define localtime_r(from,to) localtime_s(to,from)                                   // (The other way round.)
+#endif
 
 #define TIME_REGISTERS  (7)                                                         // Seconds to years
 #define MEMORY          (0x20)

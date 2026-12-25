@@ -79,7 +79,7 @@ source/runtime/               the PC's hardware layer ; runtime/storage is its S
 source/environment/           the build system, board and PC
 source/scripts/               control.py, boardlog.py, sdimage.py, x16compare.py
 source/tests/                 test applications ; tests/sanity is phase 1's
-documents/                    see /aux/systems/reference.md, section 9
+documents/                    see /aux/systems/common/reference.md, section 9
 ```
 
 A new component goes in both `source/components/CMakeLists.txt` and `source/runtime/CMakeLists.txt`.
