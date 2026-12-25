@@ -7,6 +7,7 @@ It has a 65C02 or 65C816 at 8MHz, 512K or 2MB of banked RAM, VERA (layers, sprit
 | Start with | |
 | --- | --- |
 | `documents/usage.md` | Building it, running it, and its menu |
+| `documents/roms.md` | The ROMs it needs, and where to get them |
 | `documents/limits.md` | What is different from a real X16, and its speeds |
 | `documents/todo.md` | What is still to be done |
 | `documents/enhancements.md` | What it has that a real one doesn't |
