@@ -2,6 +2,10 @@
 
 What has changed, newest first. What was done before this was started is in `plans.md`.
 
+## 26th December 2026 : since version 1.0
+
+- **In a list of files, a letter goes to the first name that starts with it**, and again to the next.
+
 ## 25th December 2026
 
 ### GitHub builds it, and it is as the reference says
