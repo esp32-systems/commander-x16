@@ -2,8 +2,9 @@
 
 What has changed, newest first. What was done before this was started is in `plans.md`.
 
-## 26th December 2026 : since version 1.0
+## 26th December 2026 : version 1.1
 
+- **Making it quicker was tried again, and nothing was kept.** Running the program from PSRAM (`CONFIG_SPIRAM_XIP_FROM_PSRAM`) gives the same speeds : the 65C02 18.55MHz in a loop of sines both ways, and the 65C816 9.90 and 9.95. `MARIO-KART` is at full speed, 59.5 frames a second and 8.00MHz, with 95% of core 0. 26% of that is the 65C02, 18% VERA's affine helper, and the rest is spread thinly.
 - **The board's green LED flashes while something loads.**
 - **The VIA's timer 1 doesn't go off again after a one shot** if free running is turned on later, until the timer is written. The Oric's ROM showed it.
 - **In a list of files, a letter goes to the first name that starts with it**, and again to the next.
