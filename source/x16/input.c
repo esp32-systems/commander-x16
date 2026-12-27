@@ -80,6 +80,7 @@ void INPUpdate(void) {
     if (!HIDGetMouseMovement(&x,&y)) return;
     const int32_t wheel = HIDGetMouseWheel();
     HIDGetMouseStatus(NULL,NULL,&buttons);
+    buttons = (buttons & 1) | ((buttons & 4) >> 1) | ((buttons & 2) << 1);      // Here 2 is the right one, and 4 the middle one.
     if (wasMouse && (x != lastX || y != lastY || wheel != lastWheel || buttons != lastButtons)) {
         X16MouseMoved(x - lastX,y - lastY,wheel - lastWheel,buttons);
     }
