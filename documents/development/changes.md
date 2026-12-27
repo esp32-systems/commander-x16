@@ -2,6 +2,14 @@
 
 What has changed, newest first. What was done before this was started is in `plans.md`.
 
+## Not released yet
+
+- The mouse's right button is the right one. It was the middle one.
+- **`control.py` is the same in every one of these emulators.** What is only for this one is in `machine.py`, beside it. All the commands are in `documents/control.md`. Some have changed : `run` takes its frames in decimal. It can `try` a file from the PC, and `shot` takes PNG or PPM.
+- **The debugger's keys are the same in every one of these emulators.** Up and Down move its memory, and Escape runs it. They are all in `documents/usage.md`.
+- **The debugger's cycles are those since the frame began**, in decimal.
+- **The debugger's names are green and its values cyan**, in columns.
+
 ## 26th December 2026 : version 1.1
 
 - **Making it quicker was tried again, and nothing was kept.** Running the program from PSRAM (`CONFIG_SPIRAM_XIP_FROM_PSRAM`) gives the same speeds : the 65C02 18.55MHz in a loop of sines both ways, and the 65C816 9.90 and 9.95. `MARIO-KART` is at full speed, 59.5 frames a second and 8.00MHz, with 95% of core 0. 26% of that is the 65C02, 18% VERA's affine helper, and the rest is spread thinly.

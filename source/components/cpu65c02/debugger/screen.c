@@ -69,6 +69,43 @@ static void _LowerCase(char *s) {
 }
 
 /**
+ * @brief      A line of the machine's own : names and values in turn, with a tab between each, "LN\t123\tBK\t4". They go under
+ *             the registers, the names and values each in their own columns.
+ *
+ * @param[in]  row     Where
+ * @param[in]  first   0, or 2 to start in the right hand pair of columns
+ * @param[in]  end     The column to stop before
+ */
+static void _Fields(int row,int first,int end,const char *text) {
+    static const uint8_t columns[5] = { 23,27,33,36,40 };                           // Name, value, name, value
+    for (int i = first;i < 4;i++) {
+        const char *tab = strchr(text,'\t');
+        int length = (tab != NULL) ? (int)(tab - text) : (int)strlen(text),room = ((tab != NULL) ? columns[i + 1] : end) - columns[i];
+        char part[20];
+        if (tab != NULL && (i & 1)) room--;                                         // (A space before the next name)
+        if (columns[i] + room > end) room = end - columns[i];
+        if (length > room) length = room;
+        if (length > 0) { memcpy(part,text,length);part[length] = '\0';_Text(columns[i],row,part,(i & 1) ? DBG_DATA : DBG_ADDRESS,DBG_BACKGROUND); }
+        if (tab == NULL) return;
+        text = tab + 1;
+    }
+}
+
+static uint64_t frameStart = 0;                                                     // The cycle count when this frame began
+
+/**
+ * @brief      The machine calls this when each frame begins.
+ */
+void DBGNewFrame(void) { frameStart = dbg.c816 ? c816.totalCycles : c02.totalCycles; }
+
+static void _Cycles(int col,int row) {                                              // Since then (a reset can put the count back)
+    char buffer[12];
+    const uint64_t now = dbg.c816 ? c816.totalCycles : c02.totalCycles;
+    snprintf(buffer,sizeof(buffer),"%u",(unsigned)(now < frameStart ? now : now - frameStart));
+    _Text(col,row,buffer,DBG_DATA,DBG_BACKGROUND);
+}
+
+/**
  * @brief      Fill the grid with the debugger screen.
  */
 void DBGDrawScreen(void) {
@@ -124,12 +161,11 @@ void DBGDrawScreen(void) {
         for (int i = 0;i < 7;i++) {
             buffer[0] = '\0';
             dbgInfo(i,buffer);
-            buffer[(i >= 1 && i <= 3) ? 9 : 17] = '\0';                             // (Not over the breakpoint)
-            _Text(23,8 + i,buffer,DBG_DATA,DBG_BACKGROUND);
+            _Fields(8 + i,0,(i >= 1 && i <= 3) ? 32 : 40,buffer);                   // (Not over the breakpoint)
         }
     }
     _Text(23,15,"CY",DBG_ADDRESS,DBG_BACKGROUND);
-    _Hex(27,15,(uint32_t)(is816 ? c816.totalCycles : c02.totalCycles),8,DBG_DATA,DBG_BACKGROUND);
+    _Cycles(27,15);
 
     if (dbg.page >= 0) {                                                            // Which page the memory is
         if (dbg.page < 2) snprintf(buffer,sizeof(buffer),"Video RAM $%d0000",dbg.page);

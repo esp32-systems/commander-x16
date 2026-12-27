@@ -78,18 +78,16 @@ What is chosen is kept in `x16.cfg`, with the files.
 | F5 or Escape | Run |
 | F9 | A breakpoint at the top line. Again : none |
 | 0-9, A-F | The address of the top line. With Shift or Ctrl, the memory's |
+| Up, Down | The memory, a screenful back or on |
 | F2 | Back to where the CPU is |
 | F3, then F4 and F6 | The memory is a page of video RAM or a bank, and the one before or after |
 | F1 | Reset |
 | Tab, held | The X16's picture |
 
-## Controlling it from a PC
+## Controlling it from the PC
 
-`source/scripts/control.py` works with the board, by its USB cable, and with the PC version (`-r`, if that was started with `-control`). It copies files, types, takes pictures, and reads memory :
+`source/scripts/control.py` controls the emulator from a PC while it runs : the board, over its USB-C cable, or with `-r` the PC version, if that was started with `-control`. It copies files, starts programs, presses keys, takes pictures, reads and changes memory, and measures the speed. [control.md](control.md) has all its commands, as `-h` does.
 
 ```
-python3 source/scripts/control.py type 'PRINT 1\n'
-python3 source/scripts/control.py shot
+control.py shot   save the display, as shot.png
 ```
-
-`control.py -h` lists what it does.

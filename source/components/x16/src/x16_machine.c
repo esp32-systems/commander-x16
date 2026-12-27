@@ -97,6 +97,9 @@ static void KEEPINRAM(_RunLine)(void) {
  * @param[in]  draw  Draw it as well
  */
 void KEEPINRAM(X16RunFrame)(bool draw) {
+    #ifdef CPU_DEBUGGER
+    DBGNewFrame();
+    #endif
     const uint64_t start = x16.clock;
     X16TypeFrame();
     X16SMCFrame();
