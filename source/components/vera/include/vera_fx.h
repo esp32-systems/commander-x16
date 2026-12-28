@@ -15,7 +15,7 @@
 typedef struct {
     uint8_t tiles,map;                                                              // $9F2A and $9F2B, as written
     uint8_t multiply;                                                               // $9F2C : bits 5 and 4, and 0
-    uint8_t cache[4];
+    uint8_t cache[4] __attribute__((aligned(4)));
     uint8_t index;                                                                  // In the cache, in nibbles
     uint32_t total;                                                                 // The accumulator
     uint32_t x,y;                                                                   // 20 bits

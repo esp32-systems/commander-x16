@@ -11,6 +11,7 @@ Outstanding work only. **When something is done, take it out of here**, and tick
 **Only when the owner says that it can be used.**
 
 - The list of ROMs, when one is missing from the SD card.
+- `MARIO-KART` : how much of core 0 it needs, since VERA FX's whole cache writes were made shorter. It was 95%.
 - A profile of real programs (`control.py profile`), then make what is slow faster.
 - Second Reality at 219-243 seconds (was 7.6MHz) and 469-493 (was 6.6MHz) : measure them again.
 - Short dips to 7.6MHz when core 0 isn't full, as Second Reality loads.

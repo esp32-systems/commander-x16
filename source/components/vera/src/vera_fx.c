@@ -293,24 +293,29 @@ static inline uint32_t _Solid(uint32_t data,bool nibbles) {
 }
 
 /**
+ * @brief      Is all of the cache to be written at once, with nothing left out ?
+ */
+static inline __attribute__((always_inline)) bool _IsWhole(int n,uint8_t data,const VERAPORT *p) {
+    return n == 0 && data == 0 && p->step != 0 && p->address < VERA_PSG &&
+           (vera.fxControl & (FX_CACHE_WRITE | FX_TRANSPARENT | FX_CYCLE | FX_NIBBLES)) == FX_CACHE_WRITE;
+}
+
+static inline __attribute__((always_inline)) void _WriteWhole(VERAPORT *p,uint32_t four) {
+    uint8_t *ram = vera.ram;
+    const uint32_t at = p->address,next = (at + p->step) & MASK;
+    *(uint32_t *)(ram + (at & ~3)) = four;
+    vera.changed = true;
+    p->address = next;p->data = ram[next];
+}
+
+/**
  * @brief      Write DATA0 or DATA1, with some of FX on.
  */
-void KEEPINRAM(VERAFXWrite)(int n,uint8_t data) {
+static void __attribute__((noinline)) KEEPINRAM(_Write)(int n,uint8_t data) {
     VERAPORT *p = &vera.port[n];
     const uint32_t at = p->address;
     const uint8_t cached = fx.cache[fx.index >> 1];
-    //
-    //      All of the cache, at once : clearing, copying, and turned pictures.
-    //
-    if (n == 0 && data == 0 && p->step != 0 && at < VERA_PSG &&
-                    (vera.fxControl & (FX_CACHE_WRITE | FX_TRANSPARENT | FX_CYCLE | FX_NIBBLES)) == FX_CACHE_WRITE) {
-        uint8_t *ram = vera.ram;
-        *(uint32_t *)(ram + (at & ~3)) = _Result();
-        vera.changed = true;
-        const uint32_t next = (at + p->step) & MASK;
-        p->address = next;p->data = ram[next];
-        return;
-    }
+    if (_IsWhole(n,data,p)) { _WriteWhole(p,_Result());return; }                    // (With the multiplier)
     if (n == 1 && fx.poke && (vera.fxControl & FX_MODE) == MODE_POLYGON) {          // Just 2 bits, of what was fetched
         const uint8_t mask = 0xC0 >> ((data >> 6) * 2);
         VERAStore(at,(p->data & ~mask) | (cached & mask));
@@ -331,6 +336,16 @@ void KEEPINRAM(VERAFXWrite)(int n,uint8_t data) {
         } else if (!through || byte != 0) vera.ram[at] = byte;
     }
     _Used(n,true);
+}
+
+/**
+ * @brief      The same, but all of the cache at once goes the quickest way : clearing, copying, and turned pictures. It is
+ *             separate so that no registers have to be saved for it.
+ */
+void KEEPINRAM(VERAFXWrite)(int n,uint8_t data) {
+    VERAPORT *p = &vera.port[n];
+    if (!(fx.multiply & 0x10) && _IsWhole(n,data,p)) { _WriteWhole(p,_Cache());return; }
+    _Write(n,data);
 }
 
 // *******************************************************************************************

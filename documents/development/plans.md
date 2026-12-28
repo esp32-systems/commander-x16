@@ -335,7 +335,7 @@ This is the first real milestone.
 
 - [ ] A profile of real programs (`control.py profile`) : games, FX demos, music players.
 - [x] A masked interrupt that is waiting no longer slows the CPU. (15.2MHz before, 21.1MHz after, on the board.)
-- [ ] FX programs at 8MHz on the board. (Found on 24th December 2026 : `MARIO-KART` ran at 4.4MHz and `BUTTERFLY` at 7.0MHz. Now `BUTTERFLY` can do 9.9MHz, and `MARIO-KART` 7.7MHz. Since then `MARIO-KART` does 7.87MHz : the last 2% is put off to the end, as the owner asked, and may have to stay. Flat out, before the drawing was changed, the ships did 10.0 to 17.8MHz. The programs that draw once and stop can't be timed this way.)
+- [ ] FX programs at 8MHz on the board. (Found on 24th December 2026 : `MARIO-KART` ran at 4.4MHz and `BUTTERFLY` at 7.0MHz. Now `BUTTERFLY` can do 9.9MHz, and `MARIO-KART` 7.7MHz. Since then `MARIO-KART` does 7.87MHz : the last 2% is put off to the end, as the owner asked, and may have to stay. In version 1.1 it is at 8.00MHz, with 95% of core 0. Since then the whole cache writes are shorter, which isn't measured. Flat out, before the drawing was changed, the ships did 10.0 to 17.8MHz. The programs that draw once and stop can't be timed this way.)
 - [ ] What is slow made faster, and anything that doesn't measure faster taken out.
 - [ ] **Done when** every program tried holds 8MHz, and what is drawn is in `limits.md`.
 
