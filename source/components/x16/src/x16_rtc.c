@@ -28,7 +28,11 @@
 #define OSCILLATOR      (0x20)                                                      // In the day : it is running
 #define EARLIEST        (1767225600)                                                // 1st January 2026, if nothing knows
 
+#ifdef RUNTIME
 #define MEMORY_FILE     "/x16nvram.bin"
+#else
+#define MEMORY_FILE     "/commander-x16/x16nvram.bin"                               // The rest of the card is for other things.
+#endif
 #define SAVE_FRAMES     (30)                                                        // After the last write
 
 static int saveIn = 0;

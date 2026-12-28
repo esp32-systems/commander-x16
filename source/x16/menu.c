@@ -88,6 +88,14 @@ static bool shownLit[ROWS];                                                     
 static bool drawBox = true;                                                         // None of it is
 static int newSize = 1;                                                             // Of a new card, in cardSizes
 
+/**
+ * @brief      A list that would start at the top of the storage starts in the computer's own directory, if there is one.
+ */
+static void _StartAtHome(void) {
+    FSOBJECTINFO info;
+    if (strcmp(directory,"/") == 0 && FSStatus("/commander-x16",&info) >= 0 && info.isDirectory) strcpy(directory,"/commander-x16");
+}
+
 static const int cardSizes[] = { 64,128,256,512,1024,2047 };                        // MB
 
 #define SIZES           ((int)(sizeof(cardSizes) / sizeof(cardSizes[0])))
@@ -293,6 +301,7 @@ static void _Browse(int what) {
         const char *shared = X16GetSharedDirectory();
         snprintf(directory,sizeof(directory),"%s%s",shared[0] == '/' ? "" : "/",shared);
     }
+    _StartAtHome();
     browsing = true;browsingFor = what;
     _ReadDirectory();
 }

@@ -5,6 +5,7 @@ What has changed, newest first. What was done before this was started is in `pla
 ## 28th December 2026 : version 1.3
 
 - **On the SD card, everything is in `/commander-x16`** : the ROMs in `/commander-x16/system`, which were in `/roms`. It was `/x16` for the rest. Move yours, or it won't find them.
+- **The menu's lists start in `/commander-x16`**, if it is there and nothing has been chosen yet, and not at the top of the card. The clock chip's memory is kept there too.
 - **VERA FX writes its whole cache in fewer instructions**, which is what clearing, copying and turned pictures use. `MARIO-KART` has little to spare on the board. How much this gives there isn't measured yet.
 
 ## 28th December 2026 : version 1.2
