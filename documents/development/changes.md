@@ -2,8 +2,9 @@
 
 What has changed, newest first. What was done before this was started is in `plans.md`.
 
-## Not released yet
+## 28th December 2026 : version 1.2
 
+- **Shift-Pause goes to the launcher's menu**, on a board that has the launcher.
 - The mouse's right button is the right one. It was the middle one.
 - **`control.py` is the same in every one of these emulators.** What is only for this one is in `machine.py`, beside it. All the commands are in `documents/control.md`. Some have changed : `run` takes its frames in decimal. It can `try` a file from the PC, and `shot` takes PNG or PPM.
 - **The debugger's keys are the same in every one of these emulators.** Up and Down move its memory, and Escape runs it. They are all in `documents/usage.md`.
