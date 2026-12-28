@@ -4,7 +4,7 @@ The X16 needs one. It isn't in the repository, or built in.
 
 ## Where they go
 
-**`/roms/commander-x16/` on the SD card**, each as a file of its own, with the name it has below. Download them, make the two directories, and put them there. There is nothing to build or join.
+**`/commander-x16/system/` on the SD card**, each as a file of its own, with the name it has below. Download them, make the two directories, and put them there. There is nothing to build or join.
 
 - If any is missing, or is the wrong size, the display lists it. It starts by itself when they are all there.
 - Or fetch them on the PC (below), and send them to a board that is running, even one that is waiting for them : `python3 source/scripts/control.py roms`.

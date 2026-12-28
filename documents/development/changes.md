@@ -4,7 +4,7 @@ What has changed, newest first. What was done before this was started is in `pla
 
 ## Not released yet
 
-- **Its directories on the SD card have the same name as the project** : `/x16` is now `/commander-x16`, and `/roms/x16` is `/roms/commander-x16`. Rename yours, or it won't find your files.
+- **On the SD card, everything is in `/commander-x16`** : the ROMs in `/commander-x16/system`, which were in `/roms`. It was `/x16` for the rest. Move yours, or it won't find them.
 
 ## 28th December 2026 : version 1.2
 

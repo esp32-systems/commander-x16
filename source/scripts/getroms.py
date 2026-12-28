@@ -12,7 +12,7 @@
 #       python3 getroms.py [directory]
 #
 #       The directory is build/roms/commander-x16 if not given, where the PC's emulator looks as well as in
-#       /roms/commander-x16 on its storage. "control.py roms" sends them from there to the SD card. Nothing is
+#       /commander-x16/system on its storage. "control.py roms" sends them from there to the SD card. Nothing is
 #       written unless all are right. See documents/roms.md.
 #
 import hashlib,io,os,sys,urllib.request,zipfile
