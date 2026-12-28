@@ -18,7 +18,7 @@
 #ifdef RUNTIME
 static char root[DOS_PATH] = "";                                                    // What the X16 can see : it can't get
 #else                                                                               // out of this. "" is everything
-static char root[DOS_PATH] = "/x16";
+static char root[DOS_PATH] = "/commander-x16";
 #endif
 static char current[DOS_PATH];                                                      // The current directory, with root in it
 

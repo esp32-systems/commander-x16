@@ -39,7 +39,7 @@ void X16Reset(bool hard);                                                       
 void X16SetShared(bool on);                                                         // Device 8 is the storage's files, or an SD card
 bool X16IsShared(void);
 void X16SetSharedDirectory(const char *name);                                       // Which files : a directory. Before the above
-const char *X16GetSharedDirectory(void);                                            // On the board it is /x16 to start with
+const char *X16GetSharedDirectory(void);                                            // On the board it is /commander-x16 to start with
 bool X16InsertCard(const char *name);                                               // An SD card image, on the storage
 void X16EjectCard(void);
 const char *X16GetCard(void);                                                       // "" if there isn't one

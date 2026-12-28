@@ -179,7 +179,7 @@ static bool _SaveMemory(void) {
 static bool _LoadROM(void) {
     if (romFile == NULL) {
         CTLSetWaiting(true);
-        if (!ROMLoad("x16",rom,CTLUpdate)) return false;
+        if (!ROMLoad("commander-x16",rom,CTLUpdate)) return false;
         X16LoadROM(rom[0].data,rom[0].size);ROMFree(&rom[0]);
         CTLSetWaiting(false);
         return true;

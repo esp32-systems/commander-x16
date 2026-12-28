@@ -11,13 +11,13 @@
 #
 #       python3 getroms.py [directory]
 #
-#       The directory is build/roms/x16 if not given, where the PC's emulator looks as well as in
-#       /roms/x16 on its storage. "control.py roms" sends them from there to the SD card. Nothing is
+#       The directory is build/roms/commander-x16 if not given, where the PC's emulator looks as well as in
+#       /roms/commander-x16 on its storage. "control.py roms" sends them from there to the SD card. Nothing is
 #       written unless all are right. See documents/roms.md.
 #
 import hashlib,io,os,sys,urllib.request,zipfile
 
-TARGET = os.path.join(os.path.dirname(os.path.abspath(__file__)),"../../build/roms/x16")
+TARGET = os.path.join(os.path.dirname(os.path.abspath(__file__)),"../../build/roms/commander-x16")
 SOURCE = "https://github.com/X16Community/x16-rom/releases/download/r49/Release.R49.ROM.Image.zip"
 ROMS = { "rom.bin":"b81654cc8c87ed96e3ffc7c8e7c312c9f3b7b870c7bb34de61e61eac931b819a" }  # SHA-256
 

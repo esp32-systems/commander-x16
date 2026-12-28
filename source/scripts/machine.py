@@ -20,7 +20,7 @@ from control import *
 
 NAME = "the Commander X16"
 GREETING = "X16CONTROL"
-ROMS = "x16"
+ROMS = "commander-x16"
 HAS = "sound network profile regs load type nmi screen"
 FRAME_RATE = 25000000 / (800 * 525)   # 59.52 frames a second
 REGISTERS = ["A","X","Y","S","P","PC","RAM","ROM"]
@@ -70,7 +70,7 @@ def Cart(link,storage,words,args):
     if words: link.Command("RESET","1")
     ShowIn("cartridge",Text(name))
 
-@Command("image <local> [file]","copy a card image, but not its empty parts (default /x16.img)","files",words = (1,2))
+@Command("image <local> [file]","copy a card image, but not its empty parts (default /commander-x16.img)","files",words = (1,2))
 def ImageCommand(link,storage,words,args):
     name = words[1] if len(words) > 1 else "/x16.img"
     storage.WriteImage(name,words[0])

@@ -24,8 +24,8 @@ Numbers are in hex (`$` or `0x` may go before them, `#` for decimal), but counts
 | `rm <file> ...` | delete files, or empty directories |
 | `mv <old> <new>` | rename a file |
 | `mkdir <dir>` | make a directory |
-| `image <local> [file]` | copy a card image, but not its empty parts (default /x16.img) |
-| `roms [local dir]` | put the ROMs in /roms/x16 (from build/roms/x16) |
+| `image <local> [file]` | copy a card image, but not its empty parts (default /commander-x16.img) |
+| `roms [local dir]` | put the ROMs in /roms/commander-x16 (from build/roms/commander-x16) |
 
 ## Disks, tapes and cartridges
 

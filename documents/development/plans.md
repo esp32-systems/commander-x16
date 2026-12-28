@@ -123,7 +123,7 @@ The X16 reads sectors, by SPI, so the card is **an image file** (`.img`, FAT32) 
 
 ### The ROM
 
-R49 (November 2025) is the newest release, and comes in the official emulator's download, as `rom.bin`. It goes in `/roms/x16/` on the SD card (`../roms.md`). It was built in until 25th December 2026.
+R49 (November 2025) is the newest release, and comes in the official emulator's download, as `rom.bin`. It goes in `/roms/commander-x16/` on the SD card (`../roms.md`). It was built in until 25th December 2026.
 
 **Its licence matters if this is ever published.** The KERNAL and BASIC are Commodore's and Microsoft's, and the X16 project's licence is for use "in the context of the X16 computer". This project is local, so it doesn't matter yet.
 

@@ -101,7 +101,7 @@ def ByControl(link,name,kind,program,directory):
         lines = [ l for l in control.ScreenLines(link) if l ]
         if lines and lines[-1] == "READY." and lines[-2] != "RUN" and not lines[-2].startswith("...."): break
     link.Command("SPEED","1")
-    control.SetDisk(link,"shared","/x16")
+    control.SetDisk(link,"shared","/commander-x16")
     storage.Delete("/x16-dostest.img" if kind == "card" else "/x16-dostest")
     return lines
 
