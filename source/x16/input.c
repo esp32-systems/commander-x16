@@ -34,6 +34,7 @@ static void _KeyChanged(uint8_t usbCode,uint8_t modifiers,bool isDown) {
     if (isDown && usbCode == KEY_ESCAPE && ctrl) { resetWanted = true;return; }
     if (isDown && !(usbCode == KEY_PRINT && ctrl && alt) && MENKey(usbCode)) return;
     #ifdef CPU_DEBUGGER
+    if (isDown) DBGKeyPressed(usbCode);
     if (isDown && DBGIsStopped()) return;                                           // They are the debugger's.
     #endif
     if (isDown && usbCode == KEY_F12 && ctrl) { turboWanted = true;return; }

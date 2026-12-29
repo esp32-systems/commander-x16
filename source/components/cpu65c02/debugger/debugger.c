@@ -59,7 +59,8 @@ static bool startStopped = false,started = false;
 static bool stepRequest = false,resetRequest = false,runRequest = false;
 static bool runOnRelease = false;                                                   // Run when the key that asked is up.
 static uint32_t lastKeyCheck,lastDraw;
-static bool wasDown[256];
+static volatile bool pressed[256];                                                  // Since they were last looked at : DBGKeyPressed()
+static bool hit[256];                                                               // Those that were, at this look
 
 /**
  * @brief      The machine's part : reading memory, its own lines, and resetting it.
@@ -145,7 +146,7 @@ static void _Stop(void) {
     dbg.codeAddress = c02.pc;
     DBGPlatformSound(false);
     dbg.showing = true;
-    for (int i = 0;i < 256;i++) wasDown[i] = KBDIsUSBKeyDown(i);                    // (Scroll Lock is.)
+    for (int i = 0;i < 256;i++) pressed[i] = false;                                 // (Those were for the machine.)
     _Redraw();
 }
 
@@ -196,6 +197,24 @@ static const uint8_t hexKeys[16] = {
 };
 
 /**
+ * @brief      A key has been pressed. (This is in the keyboard's task.) It is kept until the debugger looks, so one that is
+ *             let go again before that isn't missed.
+ *
+ * @param[in]  code  Its USB code
+ */
+void DBGKeyPressed(uint8_t code) { pressed[code] = true; }
+
+/**
+ * @brief      Take the keys pressed since last time, into hit[].
+ */
+static void _TakeKeys(void) {
+    for (int i = 0;i < 256;i++) {
+        hit[i] = pressed[i];
+        if (hit[i]) pressed[i] = false;
+    }
+}
+
+/**
  * @brief      Check the keys (at most once a millisecond), acting on those that have gone
  *             down.
  */
@@ -205,7 +224,8 @@ static void _Keys(void) {
     lastKeyCheck = now;
     bool keys[256];
     for (int i = 0;i < 256;i++) keys[i] = KBDIsUSBKeyDown(i);
-    #define PRESSED(k)  (keys[k] && !wasDown[k])
+    _TakeKeys();
+    #define PRESSED(k)  (hit[k])
     bool changed = false;
     if (dbg.running) {
         if (PRESSED(KEY_SCROLLLOCK)) _Stop();
@@ -246,7 +266,6 @@ static void _Keys(void) {
         bool showing = !keys[KEY_TAB];                                              // TAB held : the display.
         if (showing != dbg.showing) { dbg.showing = showing;changed = true; }
     }
-    for (int i = 0;i < 256;i++) wasDown[i] = keys[i];
     if (changed) _Redraw();
 }
 
@@ -271,7 +290,7 @@ static int __attribute__((noinline)) _Execute(int cycles) {
         _SetBreaks(true);
         if (startStopped) _Stop();
     }
-    if (callsLeft < 0 || !dbg.running) { callsLeft = KEY_CALLS;_Keys(); }
+    if (callsLeft < 0 || pressed[KEY_SCROLLLOCK] || !dbg.running) { callsLeft = KEY_CALLS;_Keys(); }
     int done = 0;
     while (true) {
         if (resetRequest) {                                                         // F1
@@ -312,7 +331,7 @@ static int __attribute__((noinline)) _Execute(int cycles) {
  *             running, and it isn't time to look at the keys (all of them, so not at each line).
  */
 int DBGExecute(int cycles) {
-    if (--callsLeft < 0 || !dbg.running || (c02.lines & C02_LINE_BREAK)) return _Execute(cycles);
+    if (--callsLeft < 0 || pressed[KEY_SCROLLLOCK] || !dbg.running || (c02.lines & C02_LINE_BREAK)) return _Execute(cycles);
     return _RunCPU(cycles);
 }
 

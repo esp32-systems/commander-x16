@@ -2,6 +2,10 @@
 
 What has changed, newest first. What was done before this was started is in `plans.md`.
 
+## Since version 1.3
+
+- **A quick tap of Scroll Lock always stops it for the debugger**, and quick taps of the debugger's own keys work too. One that was let go before the debugger looked was missed.
+
 ## 28th December 2026 : version 1.3
 
 - **On the SD card, everything is in `/commander-x16`** : the ROMs in `/commander-x16/system`, which were in `/roms`. It was `/x16` for the rest. Move yours, or it won't find them.
