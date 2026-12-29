@@ -56,7 +56,7 @@ Espressif, who make the board's processor, have a web page called esptool-js tha
 
 ### Adding the ROMs
 
-Put the board's SD card in your PC. Create a folder on it called `commander-x16`, and inside that a folder called `system`. Copy `rom.bin` into the `system` folder, then put the card back in the board and restart it.
+Put the board's SD card in your PC. Create a folder on it called `systems`, inside that one called `roms`, and inside that one called `commander-x16`. Copy `rom.bin` into the `commander-x16` folder, then put the card back in the board and restart it.
 
 If the ROM is missing, the screen tells you.
 
