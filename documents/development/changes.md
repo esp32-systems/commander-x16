@@ -2,6 +2,10 @@
 
 What has changed, newest first. What was done before this was started is in `plans.md`.
 
+## 31st December 2026 : after the last version
+
+- **The 65C02's decimal `SBC` is right for bytes that aren't decimal** (with a digit from A to F) as well : `$00 - $0F` is `$8B`, not `$9B`. No program is known to need it. Found by the published tests of each opcode, in the Foenix F256's emulator.
+
 ## 29th December 2026 : version 1.3
 
 - **On the SD card, the ROMs go in `/systems/roms/commander-x16`**, which were in `/roms`. **Everything else is in `/commander-x16`**, which was `/x16`. Move yours, or it won't find them.
