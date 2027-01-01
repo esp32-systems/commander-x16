@@ -29,4 +29,4 @@ Those that compare need the official emulator, R49, in `build/x16emu-r49`.
 | `tests/video` | The drawing, against a model |
 | `tests/sanity`, `tests/sanity816` | The first speed tests, on the board, for each CPU |
 | `tests/testdisplay` | The board's display |
-| `components/cpu65c02/test` | Dormann's tests of the 65C02 |
+| `shared/parts/65c02/test` | Dormann's tests of the 65C02 |
