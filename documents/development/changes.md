@@ -2,9 +2,12 @@
 
 What has changed, newest first. What was done before this was started is in `plans.md`.
 
-## 31st December 2026 : after the last version
+## 1st January 2027 : version 1.4
 
+- **On the SD card, everything but the ROMs is in `/software/commander-x16`**, which was `/commander-x16`. Move yours, or it won't find them. That is the games, the disks, and the settings. The ROMs stay in `/systems/roms/commander-x16`.
 - **The 65C02's decimal `SBC` is right for bytes that aren't decimal** (with a digit from A to F) as well : `$00 - $0F` is `$8B`, not `$9B`. No program is known to need it. Found by the published tests of each opcode, in the Foenix F256's emulator.
+- **On the PC, a file is started by its name by itself**, as the last thing on the line. `-start` is for one on the storage. `usage.md` has them.
+- The parts that the emulators have in common are in one place, https://github.com/esp32-systems/components, as `source/shared`. Nothing is different to use. A `git clone` needs `--recurse-submodules`, or the first `make` fetches it.
 
 ## 29th December 2026 : version 1.3
 
