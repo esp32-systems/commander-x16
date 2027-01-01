@@ -29,7 +29,7 @@ if (NOT EXISTS ${SHARED_DIR}/common)
     endif()
 endif()
 
-set(LIBRARY_PARTS common display usb keyboard hid sound storage roms cpu65c02 cpu65816 via vera ym2151 x16 network control)
+set(LIBRARY_PARTS common display usb keyboard hid sound storage roms cpu65c02 cpu65816 6522 vera ym2151 x16 network control)
 
 set(LIBRARY_SOURCES "")
 set(LIBRARY_INCLUDES include)

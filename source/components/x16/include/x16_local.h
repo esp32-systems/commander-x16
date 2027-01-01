@@ -12,7 +12,7 @@
 #pragma once
 #include "x16_module.h"
 #include "cpu65c02.h"
-#include "via_module.h"
+#include "6522.h"
 #include "vera_module.h"
 
 typedef struct {
