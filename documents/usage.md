@@ -23,6 +23,8 @@ make -C source/x16 emulator                     build it, as build/x16
 build/x16 -storage mycard -load game.prg        run a program
 ```
 
+`build/x16 <file>` starts a file from anywhere on the PC, and `-start <file>` one that is on the storage.
+
 `-storage` is the directory its files are in : the current one, if not given. The options are listed by `source/x16/help.txt`. The most useful are `-load`, `-prg`, `-type`, `-c816`, `-cart` and `-sdcard`.
 
 ## Running it on the board
