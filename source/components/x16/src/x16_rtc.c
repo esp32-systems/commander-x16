@@ -31,7 +31,7 @@
 #ifdef RUNTIME
 #define MEMORY_FILE     "/x16nvram.bin"
 #else
-#define MEMORY_FILE     "/commander-x16/x16nvram.bin"                               // The rest of the card is for other things.
+#define MEMORY_FILE     "/software/commander-x16/x16nvram.bin"                      // The rest of the card is for other things.
 #endif
 #define SAVE_FRAMES     (30)                                                        // After the last write
 

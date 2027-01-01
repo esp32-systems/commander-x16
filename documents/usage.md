@@ -31,7 +31,7 @@ build/x16 -storage mycard -load game.prg        run a program
 make -C source/x16 upload
 ```
 
-Its files are in `/commander-x16` on the SD card, which it makes. Copy programs there, in a card reader or with `control.py put game.prg /commander-x16/`.
+Its files are in `/software/commander-x16` on the SD card, which it makes. Copy programs there, in a card reader or with `control.py put game.prg /software/commander-x16/`.
 
 ## Files
 

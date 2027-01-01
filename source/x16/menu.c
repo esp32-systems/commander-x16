@@ -95,7 +95,7 @@ static int newSize = 1;                                                         
  */
 static void _StartAtHome(void) {
     FSOBJECTINFO info;
-    if (strcmp(directory,"/") == 0 && FSStatus("/commander-x16",&info) >= 0 && info.isDirectory) strcpy(directory,"/commander-x16");
+    if (strcmp(directory,"/") == 0 && FSStatus("/software/commander-x16",&info) >= 0 && info.isDirectory) strcpy(directory,"/software/commander-x16");
 }
 
 static const int cardSizes[] = { 64,128,256,512,1024,2047 };                        // MB

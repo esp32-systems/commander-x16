@@ -70,9 +70,9 @@ def Cart(link,storage,words,args):
     if words: link.Command("RESET","1")
     ShowIn("cartridge",Text(name))
 
-@Command("image <local> [file]","copy a card image, but not its empty parts (default /commander-x16.img)","files",words = (1,2))
+@Command("image <local> [file]","copy a card image, but not its empty parts (default /software/commander-x16/card.img)","files",words = (1,2))
 def ImageCommand(link,storage,words,args):
-    name = words[1] if len(words) > 1 else "/x16.img"
+    name = words[1] if len(words) > 1 else "/software/commander-x16/card.img"
     storage.WriteImage(name,words[0])
 
 @Command("reset [cold]","reset, as the reset key, or as turning it off and on",words = (0,1))

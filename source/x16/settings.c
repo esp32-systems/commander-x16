@@ -27,7 +27,7 @@
 #ifdef RUNTIME
 #define FILE_NAME       "/x16.cfg"
 #else
-#define FILE_NAME       "/commander-x16/x16.cfg"                                              // The rest of the card is for other things.
+#define FILE_NAME       "/software/commander-x16/x16.cfg"                           // The rest of the card is for other things.
 #endif
 #define FILE_SIZE       (1024)                                                      // The most that is read
 #define USUAL_VOLUME    (70)
