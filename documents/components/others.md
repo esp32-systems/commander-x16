@@ -6,4 +6,4 @@
 - `source/x16/main.c` has the options and the main loop, `input.c` the special keys, pads and mouse, `menu.c` the menu, `settings.c` what is kept, and `debug.c` what the debugger shows.
 - `via` is the 65C22. There are two.
 - `control` answers `scripts/control.py`, by USB or by TCP.
-- A new library file goes in both `source/components/CMakeLists.txt` and `source/runtime/CMakeLists.txt`.
+- A new library file goes in `source/components/parts.cmake`, for the board and the PC.
