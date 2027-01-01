@@ -17,7 +17,6 @@
 #endif
 
 #define KEY_ESCAPE      (0x29)                                                      // USB codes
-#define KEY_PRINT       (0x46)
 #define KEY_F12         (0x45)
 
 #define ANY_CTRL        (0x11)                                                      // Modifiers' bits
@@ -26,13 +25,13 @@
 static volatile bool resetWanted = false,turboWanted = false;
 
 /**
- * @brief      A key has gone down or up (this is called from the keyboard's task). Print Screen is
- *             the menu, or with Ctrl and Alt the X16's NMI. Ctrl-Escape resets, and Ctrl-F12 is turbo.
+ * @brief      A key has gone down or up (this is called from the keyboard's task). Ctrl-F11 is
+ *             the menu, and Ctrl-Alt-Print Screen is the X16's NMI, so it gets that. Ctrl-Escape resets, and Ctrl-F12 is turbo.
  */
 static void _KeyChanged(uint8_t usbCode,uint8_t modifiers,bool isDown) {
     const bool ctrl = (modifiers & ANY_CTRL) != 0,alt = (modifiers & ANY_ALT) != 0;
     if (isDown && usbCode == KEY_ESCAPE && ctrl) { resetWanted = true;return; }
-    if (isDown && !(usbCode == KEY_PRINT && ctrl && alt) && MENKey(usbCode)) return;
+    if (isDown && MENKey(usbCode)) return;
     #ifdef CPU_DEBUGGER
     if (isDown) DBGKeyPressed(usbCode);
     if (isDown && DBGIsStopped()) return;                                           // They are the debugger's.

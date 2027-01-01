@@ -43,7 +43,7 @@ Device 8 is that directory, so `DOS"$`, `LOAD`, `SAVE` and `DOS"CD:` all work on
 
 | | |
 | --- | --- |
-| Print Screen | The menu |
+| Ctrl-F11 | The menu |
 | Ctrl and Escape | Reset |
 | Ctrl and F12 | Turbo, as fast as it can go, on or off |
 | Scroll Lock | Stop, in the debugger. Again : run |
@@ -52,7 +52,7 @@ Everything else is the X16's.
 
 ## The menu
 
-The X16 stops while it is open. Up and down move, Left and Right change something, Return does it, and Print Screen or Escape closes it.
+The X16 stops while it is open. Up and down move, Left and Right change something, Return does it, and Ctrl-F11 or Escape closes it.
 
 | | |
 | --- | --- |
@@ -88,7 +88,7 @@ What is chosen is kept in `x16.cfg`, with the files.
 
 ## Controlling it from the PC
 
-`source/scripts/control.py` controls the emulator from a PC while it runs : the board, over its USB-C cable, or with `-r` the PC version, if that was started with `-control`. It copies files, starts programs, presses keys, takes pictures, reads and changes memory, and measures the speed. [control.md](control.md) has all its commands, as `-h` does.
+`source/scripts/control.py` controls the emulator from a PC while it runs : the board, over its USB-C cable, or with `-r` the PC version, if that was started with `-control`. In the Windows and Linux downloads it is beside the emulator, as `control.py`, and needs Python 3. It copies files, starts programs, presses keys, takes pictures, reads and changes memory, and measures the speed. [control.md](control.md) has all its commands, as `-h` does.
 
 ```
 control.py shot   save the display, as shot.png

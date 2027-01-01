@@ -9,7 +9,7 @@
 // *******************************************************************************************
 // *******************************************************************************************
 //
-//      Runs the X16 in real time. Print Screen opens its menu, Ctrl and Escape reset it, Ctrl and F12 are
+//      Runs the X16 in real time. Ctrl-F11 opens its menu, Ctrl and Escape reset it, Ctrl and F12 are
 //      turbo, and Scroll Lock stops it, in the debugger (the runtime's -debug starts it stopped).
 //
 //      In the runtime, these options can be given too (help.txt) :

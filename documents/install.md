@@ -54,6 +54,18 @@ Espressif, who make the board's processor, have a web page called esptool-js tha
 5. Choose the file `x16-board.bin`, and click "Program".
 6. When it says that it has finished, unplug the board and plug it in again.
 
+### Using the launcher
+
+The steps above put this emulator on the board by itself. The launcher is a separate program that keeps up to seven emulators on the board, with a menu to choose one. **If the board has the launcher, don't use esptool for `x16-board.bin`, as it replaces the launcher.** Do this instead :
+
+1. If the board hasn't got the launcher yet, download `loader-board.bin` from https://github.com/esp32-systems/loader/releases/latest and put it on the board with esptool, at address 0. It replaces what is on the board now. The SD card isn't changed.
+2. Get to the launcher's menu : hold Shift while the board is switched on, or press Shift-Pause while an emulator runs.
+3. Hold Ctrl and press a number from 1 to 7, for the slot to use.
+4. Choose **Commander X16** in the list, and press Return. If it says GitHub, it is fetched from there, which needs a network cable in the board. Without one, first copy `x16-board.bin` to the folder `/systems/binaries` on the SD card.
+5. Press the slot's number to run it. It then starts by itself whenever the board is switched on, until you run another.
+
+What this emulator needs on the SD card is the same either way. To update it, press Tab in the launcher's list : that fetches newer versions, and puts them in their slots. The launcher's own guide is at https://github.com/esp32-systems/loader/blob/main/documents/usage.md
+
 ### Adding the ROMs
 
 Put the board's SD card in your PC. Create a folder on it called `systems`, inside that one called `roms`, and inside that one called `commander-x16`. Copy `rom.bin` into the `commander-x16` folder, then put the card back in the board and restart it.
@@ -102,6 +114,6 @@ If the window asks for `rom.bin` instead of starting BASIC, the file is missing 
 
 ### Using programs
 
-On Windows, copy your programs into the same folder as `x16.exe`. On the board, copy them into the `x16` folder on the SD card, which the emulator makes the first time it runs. Then use `DOS"$` and `LOAD` from BASIC, or press Print Screen to open the menu and choose "Load a program".
+On Windows, copy your programs into the same folder as `x16.exe`. On the board, copy them into the `x16` folder on the SD card, which the emulator makes the first time it runs. Then use `DOS"$` and `LOAD` from BASIC, or press Ctrl-F11 to open the menu and choose "Load a program".
 
 `usage.md` describes the menu, the keys and the other options.
